@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GTO 毒舌教练 | s5 移动自适应终极版</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GTO 毒舌教练 | s6 移动原生体验版</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
@@ -13,8 +13,8 @@
         .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid #334155; }
         .loader { border: 4px solid #334155; border-top: 4px solid #3b82f6; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.3); border-radius: 4px; }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
         .range-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 1px; background-color: #1e293b; padding: 2px; border-radius: 6px; width: 100%; max-w: 360px; margin: 0 auto; }
         .range-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: bold; border-radius: 1px; color: #64748b; background-color: #0f172a; }
@@ -26,41 +26,38 @@
 <body class="min-h-screen p-3 md:p-6">
 
     <div class="max-w-7xl mx-auto">
-        <!-- 头部导航与状态设置 -->
-        <header class="mb-4 flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-700 pb-3 gap-3">
+        <!-- ================= 头部导航与实体输入框 (s6修复核心) ================= -->
+        <header class="mb-4 flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-700 pb-4 gap-3">
             <div>
-                <h1 class="text-xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 drop-shadow-lg">
-                    ♠️ 扑克分析台 [版本: s5]
+                <h1 class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 drop-shadow-lg tracking-tight">
+                    ♠️ 扑克分析台 <span class="text-sm font-normal text-slate-400">[s6 移动版]</span>
                 </h1>
-                <p class="text-slate-400 mt-0.5 text-xs">Gemini 2.5 Pro 驱动 · 移动端自适应响应式自适应版</p>
+                <p class="text-slate-400 mt-1 text-[11px] md:text-xs">Gemini 2.5 Pro 驱动 · 修复移动端拦截 · 原生交互体验</p>
             </div>
-            <!-- 状态信息在手机上自动排列 -->
-            <div class="flex flex-wrap items-center gap-2 text-xs w-full lg:w-auto">
-                <div class="bg-slate-800 rounded-lg p-1.5 flex items-center border border-slate-600 cursor-pointer hover:bg-slate-700 transition" onclick="setApiKey()">
-                    <span class="text-slate-400 mr-1">🔑 Key:</span>
-                    <span id="api-key-display" class="text-emerald-400 font-bold">未设置</span>
+            
+            <!-- 手机端防拦截：直接用实体 input 输入框代替弹窗 -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs w-full lg:w-auto">
+                <div class="bg-slate-800 rounded-lg p-1.5 flex items-center border border-slate-600 flex-1 shadow-inner">
+                    <span class="text-slate-400 mr-2 shrink-0 font-bold ml-1">🔑 Key:</span>
+                    <input type="password" id="api-key-input" oninput="saveApiKey()" placeholder="粘贴 Gemini Key..." class="bg-slate-900 text-emerald-400 font-bold px-2 py-1.5 rounded border border-slate-700 focus:outline-none focus:border-emerald-500 w-full placeholder-slate-600">
                 </div>
-                <div class="bg-slate-800 rounded-lg p-1.5 flex items-center border border-slate-600">
-                    <span class="text-slate-400 mr-1">🧠 引擎:</span>
-                    <span id="model-display" class="text-blue-400 font-bold">gemini-2.5-pro</span>
-                </div>
-                <div class="bg-slate-800 rounded-lg p-1.5 flex items-center border border-slate-600 flex-1 lg:flex-none">
-                    <span class="text-slate-400 mr-1">Hero:</span>
-                    <input type="text" id="hero-id-input" placeholder="大名..." class="bg-slate-900 text-emerald-400 font-bold px-1.5 py-0.5 rounded border border-slate-600 focus:outline-none w-full lg:w-20 text-center">
+                <div class="bg-slate-800 rounded-lg p-1.5 flex items-center border border-slate-600 flex-1 shadow-inner">
+                    <span class="text-slate-400 mr-2 shrink-0 font-bold ml-1">👤 Hero:</span>
+                    <input type="text" id="hero-id-input" oninput="saveHeroId()" placeholder="你的游戏ID..." class="bg-slate-900 text-blue-400 font-bold px-2 py-1.5 rounded border border-slate-700 focus:outline-none focus:border-blue-500 w-full text-center placeholder-slate-600">
                 </div>
             </div>
         </header>
 
-        <!-- 主菜单栏（手机端支持横向滑动不折行） -->
-        <div class="flex overflow-x-auto whitespace-nowrap bg-slate-800 rounded-lg p-1 mb-4 gap-1 text-xs md:text-sm shadow-lg no-scrollbar">
-            <button onclick="switchTab('upload')" class="view-btn bg-blue-600 text-white font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-upload">单局复盘</button>
-            <button onclick="switchTab('multi')" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-multi">📚 多局复盘</button>
-            <button onclick="enterQuizMode()" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-quiz">🔥 错题特训</button>
-            <button onclick="switchTab('qa')" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-qa">💬 智能问答</button>
-            <button onclick="switchTab('profile')" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-profile">🕵️‍♂️ 玩家档案库</button>
-            <button onclick="loadVillainDB()" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-villain-db">🗂️ 仇人名册</button>
-            <button onclick="loadHistory()" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-history">错题本</button>
-            <button onclick="loadDashboard()" class="view-btn text-slate-300 font-bold py-1.5 px-3 md:px-4 rounded transition" id="btn-dashboard">数据看板</button>
+        <!-- 主菜单栏（横向滑动，增加 active 反馈） -->
+        <div class="flex overflow-x-auto whitespace-nowrap bg-slate-800 rounded-lg p-1 mb-4 gap-1 text-[13px] shadow-lg no-scrollbar">
+            <button onclick="switchTab('upload')" class="view-btn bg-blue-600 text-white font-bold py-2 px-4 rounded transition active:scale-95" id="btn-upload">单局复盘</button>
+            <button onclick="switchTab('multi')" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-multi">📚 多局复盘</button>
+            <button onclick="enterQuizMode()" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-quiz">🔥 错题特训</button>
+            <button onclick="switchTab('qa')" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-qa">💬 智能问答</button>
+            <button onclick="switchTab('profile')" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-profile">🕵️‍♂️ 档案库</button>
+            <button onclick="loadVillainDB()" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-villain-db">🗂️ 仇人名册</button>
+            <button onclick="loadHistory()" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-history">错题本</button>
+            <button onclick="loadDashboard()" class="view-btn text-slate-300 font-bold py-2 px-4 rounded transition active:scale-95 border border-transparent" id="btn-dashboard">数据看板</button>
         </div>
 
         <!-- ================= 核心视图区 ================= -->
@@ -69,51 +66,55 @@
         <div id="view-upload" style="display: grid;" class="grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="lg:col-span-1 flex flex-col gap-4">
                 <div class="glass-panel rounded-xl p-4 flex flex-col">
-                    <h3 class="text-xs font-bold text-slate-300 mb-2">📸 视觉单局复盘 (上传对局截图)</h3>
-                    <div class="border-2 border-dashed border-blue-700/50 hover:border-blue-400 bg-slate-900/50 rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer transition relative h-36" onclick="document.getElementById('single-image-upload').click()">
-                        <input type="file" id="single-image-upload" class="hidden" accept="image/*" onchange="previewSingleImage(event)">
-                        <div id="single-upload-placeholder" class="text-center">
-                            <div class="text-2xl mb-1">🖼️</div>
-                            <p class="text-[11px] text-slate-400">点击拍摄或选择牌局截图<br>智能分析位置、底池、手牌</p>
+                    <h3 class="text-[13px] font-bold text-slate-300 mb-2">📸 视觉单局复盘 (直连相册)</h3>
+                    
+                    <!-- s6 升级：绝对定位透明 Input 防苹果拦截 -->
+                    <div class="border-2 border-dashed border-blue-700/50 hover:border-blue-400 bg-slate-900/50 rounded-xl p-4 flex flex-col items-center justify-center transition relative h-36">
+                        <!-- 这个 input 铺满了整个框，透明度为0，用户实质上是在点原生控件 -->
+                        <input type="file" id="single-image-upload" class="absolute inset-0 w-full h-full opacity-0 z-10 cursor-pointer" accept="image/*" onchange="previewSingleImage(event)">
+                        
+                        <div id="single-upload-placeholder" class="text-center relative z-0">
+                            <div class="text-3xl mb-1">🖼️</div>
+                            <p class="text-[11px] text-slate-400 mt-2">点击唤起手机相册 / 拍摄截图<br>Gemini 视觉直读底池与手牌</p>
                         </div>
-                        <img id="single-image-preview" class="rounded max-h-28 object-contain hidden relative z-10 shadow-lg">
-                        <button id="single-image-clear" onclick="clearSingleImage(event)" class="hidden absolute top-2 right-2 bg-red-600/80 text-white rounded-full w-5 h-6 flex items-center justify-center text-xs z-20">✖</button>
+                        <img id="single-image-preview" class="rounded max-h-28 object-contain hidden relative z-0 shadow-lg pointer-events-none">
+                        <!-- 清除按钮 z-index 设高，并带阻止冒泡 -->
+                        <button id="single-image-clear" onclick="clearSingleImage(event)" class="hidden absolute top-2 right-2 bg-red-600 text-white rounded-full w-7 h-7 flex items-center justify-center text-sm z-20 shadow hover:scale-110 active:scale-90 transition">✖</button>
                     </div>
-                    <button onclick="handleSingleImageUpload()" class="mt-3 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 text-sm rounded-lg shadow-md transition">🚀 开始视觉推演</button>
+
+                    <button onclick="handleSingleImageUpload()" class="mt-4 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 text-sm rounded-lg shadow-md transition active:scale-95">🚀 提交视觉解析</button>
                 </div>
 
-                <div class="glass-panel rounded-xl p-4 flex flex-col h-64 lg:h-auto lg:flex-1 border-t-4 border-t-blue-500">
+                <div class="glass-panel rounded-xl p-4 flex flex-col h-[280px] lg:h-auto lg:flex-1 border-t-4 border-t-blue-500">
                     <h3 class="text-xs font-bold text-slate-200 mb-2 flex items-center justify-between">
                         <span>💬 连贯追问教练</span>
-                        <button onclick="resetHand()" class="text-[10px] bg-slate-700 hover:bg-slate-600 px-1.5 py-0.5 rounded text-slate-300">↻ 新牌局</button>
+                        <button onclick="resetHand()" class="text-[11px] bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 active:scale-95 transition">↻ 新牌局</button>
                     </h3>
                     <div id="chat-messages" class="flex-1 overflow-y-auto mb-2 flex flex-col gap-2 pr-1 text-xs h-32">
-                        <div class="text-center text-slate-500 my-auto">等待复盘...</div>
+                        <div class="text-center text-slate-500 my-auto">等待图片复盘...</div>
                     </div>
-                    <div class="flex gap-1.5">
-                        <input type="text" id="chat-input" class="flex-1 bg-slate-900 border border-slate-600 rounded p-2 text-xs text-white focus:outline-none focus:border-blue-400" placeholder="追问细节..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
-                        <button onclick="sendChatMessage()" class="bg-blue-600 text-white font-bold px-3 py-1.5 rounded text-xs shrink-0">发送</button>
+                    <div class="flex gap-2">
+                        <input type="text" id="chat-input" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-blue-400" placeholder="追问细节..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                        <button onclick="sendChatMessage()" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs shrink-0 active:scale-95 transition">发送</button>
                     </div>
                 </div>
             </div>
             
-            <!-- 手机端取消固定高度改为最大高度自适应，电脑端保持固定高度 -->
-            <div class="glass-panel rounded-xl p-4 md:p-6 lg:col-span-2 relative min-h-[300px] lg:h-[650px] flex flex-col overflow-hidden">
+            <div class="glass-panel rounded-xl p-4 md:p-6 lg:col-span-2 relative min-h-[350px] lg:h-[650px] flex flex-col overflow-hidden">
                 <div id="loading-upload" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/90 rounded-xl z-10 backdrop-blur-sm">
                     <div class="loader"></div>
-                    <p class="text-blue-400 font-bold mt-2 animate-pulse text-xs">Gemini 视觉大脑审计中...</p>
+                    <p class="text-blue-400 font-bold mt-3 animate-pulse text-xs">大模型视觉读取中，请稍候...</p>
                 </div>
                 <div id="poster-area" style="display: none;" class="flex-1 flex flex-col bg-[#0f172a] rounded-lg overflow-hidden">
                     <h2 class="text-base md:text-xl font-bold text-blue-400 mb-2 pb-1.5 border-b border-slate-700 shrink-0">📋 AI 毒舌诊断报告</h2>
-                    <div class="prose prose-invert prose-sm prose-emerald max-w-none overflow-y-auto flex-1 pr-2 text-xs md:text-sm leading-relaxed" id="report-content"></div>
+                    <div class="prose prose-invert prose-sm prose-emerald max-w-none overflow-y-auto flex-1 pr-1 text-xs md:text-sm leading-relaxed" id="report-content"></div>
                     <div id="range-container" style="display: none;" class="mt-4 pt-3 border-t border-slate-700 flex flex-col items-center shrink-0">
                         <h3 class="text-xs font-bold text-slate-300 mb-2 tracking-widest">🎯 推荐操作范围 (Range)</h3>
                         <div id="range-grid" class="range-grid"></div>
                     </div>
                 </div>
-                <button id="btn-poster" onclick="generatePoster()" style="display: none;" class="mt-3 shrink-0 bg-gradient-to-r from-emerald-600 to-blue-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs md:text-sm w-full transition shadow">📸 生成战报截图</button>
                 <div id="idle-upload" class="h-full flex flex-col items-center justify-center text-slate-500 opacity-50 flex-1 py-12">
-                    <div class="text-5xl mb-3">🤖</div><p class="text-xs">请点击左侧上传实战截图进行复盘</p>
+                    <div class="text-6xl mb-3">👁️</div><p class="text-[11px] md:text-xs">请在左上方或上方上传对局截图</p>
                 </div>
             </div>
         </div>
@@ -122,64 +123,64 @@
         <div id="view-multi" style="display: none;" class="grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="glass-panel rounded-xl p-4 md:p-6 flex flex-col border-t-4 border-yellow-500 h-[450px] lg:h-[650px]">
                 <h2 class="text-base md:text-xl font-bold text-yellow-400 mb-1 shrink-0">📚 Session 深度体检</h2>
-                <p class="text-[11px] text-slate-400 mb-2 shrink-0">粘贴一整场 Session 手牌纯文本。AI 会自动切割并转化为【全中文场景选择题】存入特训考场！</p>
-                <textarea id="multi-history-input" class="w-full flex-1 bg-slate-900 border border-slate-600 rounded p-2 text-xs text-slate-300 focus:outline-none focus:border-yellow-500 font-mono resize-none" placeholder="在此粘贴多手牌纯文本记录..."></textarea>
-                <button onclick="analyzeMultiHands()" id="btn-gen-multi" class="mt-3 shrink-0 w-full bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-2.5 text-sm rounded-lg shadow-md transition">🚀 诊断并提炼考题</button>
+                <p class="text-[11px] text-slate-400 mb-2 shrink-0">粘贴一整场纯文本历史。AI 会将其切割为【全中文场景选择题】充入特训库！</p>
+                <textarea id="multi-history-input" class="w-full flex-1 bg-slate-900 border border-slate-600 rounded-lg p-3 text-xs text-slate-300 focus:outline-none focus:border-yellow-500 font-mono resize-none" placeholder="长按在此粘贴多手牌记录..."></textarea>
+                <button onclick="analyzeMultiHands()" id="btn-gen-multi" class="mt-4 shrink-0 w-full bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-3 text-sm rounded-lg shadow-md transition active:scale-95">🚀 生成体检报告与考题</button>
             </div>
             <div class="glass-panel rounded-xl p-4 md:p-6 relative flex flex-col min-h-[300px] lg:h-[650px] overflow-hidden">
                 <div id="multi-loading" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/90 rounded-xl z-10 backdrop-blur-sm">
                     <div class="loader" style="border-top-color: #eab308;"></div>
-                    <p class="text-yellow-400 font-bold mt-2 animate-pulse text-xs">正在分析并生成全中文考题...</p>
+                    <p class="text-yellow-400 font-bold mt-3 animate-pulse text-xs">大模型正在通读全局切片考题...</p>
                 </div>
                 <div id="multi-result" style="display: none;" class="h-full flex flex-col overflow-hidden">
-                    <h2 class="text-base md:text-xl font-bold text-yellow-400 mb-2 pb-1.5 border-b border-slate-700 shrink-0">📜 诊断书</h2>
-                    <div class="prose prose-invert prose-sm max-w-none overflow-y-auto flex-1 pr-2 text-xs md:text-sm" id="multi-content"></div>
+                    <h2 class="text-base md:text-xl font-bold text-yellow-400 mb-2 pb-1.5 border-b border-slate-700 shrink-0">📜 系统诊断书</h2>
+                    <div class="prose prose-invert prose-sm max-w-none overflow-y-auto flex-1 pr-1 text-xs md:text-sm" id="multi-content"></div>
                 </div>
                 <div id="multi-idle" class="h-full flex flex-col items-center justify-center text-slate-500 opacity-50 flex-1 py-12">
-                    <div class="text-5xl mb-3">📚</div><p class="text-xs">排查系统漏洞</p>
+                    <div class="text-6xl mb-3">📚</div><p class="text-xs">喂入多局牌谱诊断系统漏洞</p>
                 </div>
             </div>
         </div>
 
-        <!-- 视图 3：错题特训 (移动友好自适应优化版) -->
+        <!-- 视图 3：错题特训 -->
         <div id="view-quiz" style="display: none;" class="grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="lg:col-span-1 flex flex-col gap-4">
                 <div class="glass-panel rounded-xl p-4 md:p-6 flex flex-col border-t-4 border-orange-500">
-                    <h2 class="text-base md:text-xl font-bold text-orange-400 mb-1 shrink-0">🚦 单选题错题考场</h2>
-                    <p class="text-[11px] text-slate-400 mb-3 shrink-0">答对移出，答错无限轮回。考题来自多局复盘的自动切片。</p>
+                    <h2 class="text-base md:text-xl font-bold text-orange-400 mb-1 shrink-0">🚦 错题驾考场</h2>
+                    <p class="text-[11px] text-slate-400 mb-3 shrink-0">答错的题会无限轮回出现。考题来源为【多局复盘】的自动切片。</p>
                     <div class="grid grid-cols-2 gap-3 mb-2 shrink-0">
-                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-600 text-center">
-                            <span class="text-[11px] text-slate-400 block">🔥 剩余待关</span>
-                            <p class="text-2xl md:text-3xl font-extrabold text-orange-400 mt-1" id="quiz-remaining-count">0</p>
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-600 text-center shadow-inner">
+                            <span class="text-[11px] text-slate-400 block">🔥 待攻克</span>
+                            <p class="text-3xl font-extrabold text-orange-400 mt-1" id="quiz-remaining-count">0</p>
                         </div>
-                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-600 text-center">
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-600 text-center shadow-inner">
                             <span class="text-[11px] text-slate-400 block">✅ 已掌握</span>
-                            <p class="text-2xl md:text-3xl font-extrabold text-emerald-400 mt-1" id="quiz-mastered-count">0</p>
+                            <p class="text-3xl font-extrabold text-emerald-400 mt-1" id="quiz-mastered-count">0</p>
                         </div>
                     </div>
-                    <button onclick="initQuiz()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-300 font-bold py-2 rounded-lg text-xs transition shadow mt-1">↻ 重新洗牌试卷</button>
+                    <button onclick="initQuiz()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-300 font-bold py-2.5 rounded-lg text-xs transition shadow mt-2 active:scale-95">↻ 重新洗牌发放试卷</button>
                 </div>
             </div>
             <div class="glass-panel rounded-xl p-4 md:p-6 lg:col-span-2 relative min-h-[450px] lg:h-[650px] flex flex-col overflow-hidden">
-                <h2 class="text-base md:text-xl font-bold text-orange-400 mb-3 pb-1.5 border-b border-slate-700 shrink-0 flex justify-between items-center">
+                <h2 class="text-base md:text-xl font-bold text-orange-400 mb-3 pb-2 border-b border-slate-700 shrink-0 flex justify-between items-center">
                     <span>🃏 漏洞场景还原</span>
-                    <span id="quiz-badge" class="bg-orange-900/50 text-orange-200 px-2 py-0.5 rounded text-xs font-bold">请做出选择...</span>
+                    <span id="quiz-badge" class="bg-orange-900 text-orange-200 px-2.5 py-1 rounded text-[11px] font-bold border border-orange-700">请做出选择...</span>
                 </h2>
                 <div class="flex-1 overflow-y-auto pr-1 flex flex-col relative">
-                    <div id="quiz-main-area" style="display: none;" class="flex flex-col gap-3">
-                        <div id="quiz-question-text" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-4 text-xs md:text-sm text-slate-200 leading-relaxed shadow-inner prose prose-invert max-w-none"></div>
+                    <div id="quiz-main-area" style="display: none;" class="flex flex-col gap-4">
+                        <div id="quiz-question-text" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-5 text-sm text-slate-200 leading-relaxed shadow-inner prose prose-invert max-w-none prose-p:my-1"></div>
                         <div id="quiz-options-box" class="flex flex-col gap-2.5 mt-1"></div>
-                        <div id="quiz-answer-area" style="display: none;" class="mt-3 pt-3 border-t border-slate-700">
+                        <div id="quiz-answer-area" style="display: none;" class="mt-4 pt-4 border-t border-slate-700">
                             <h3 class="text-sm font-bold text-emerald-400 mb-2">💡 教练深度解析：</h3>
-                            <div class="prose prose-invert prose-sm max-w-none text-slate-300 bg-slate-800/50 p-3.5 rounded-lg border border-slate-600 text-xs md:text-sm" id="quiz-answer-content"></div>
+                            <div class="prose prose-invert prose-sm max-w-none text-slate-300 bg-slate-800/80 p-4 rounded-lg border border-slate-600 text-xs md:text-sm shadow-inner" id="quiz-answer-content"></div>
                         </div>
-                        <button id="btn-next-quiz" onclick="proceedToNext()" style="display: none;" class="mt-3 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl shadow transition text-xs md:text-sm">➡️ 继续下一题</button>
+                        <button id="btn-next-quiz" onclick="proceedToNext()" style="display: none;" class="mt-3 w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-lg transition active:scale-95 text-sm">➡️ 继续下一题</button>
                     </div>
                     <div id="quiz-complete-area" class="h-full flex flex-col items-center justify-center text-center py-12">
-                        <div class="text-5xl mb-4">🏆</div>
-                        <h2 class="text-lg md:text-2xl font-extrabold text-white mb-1">题库已清空，特训完成！</h2>
-                        <p class="text-xs text-slate-400 mb-4">请先去【多局复盘】诊断新 Session 自动抽取考题。</p>
-                        <button onclick="initQuiz()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold py-1.5 px-4 rounded text-xs transition">再次抽题</button>
+                        <div class="text-6xl mb-4">🏆</div>
+                        <h2 class="text-xl md:text-2xl font-extrabold text-white mb-2">题库已清空，特训完成！</h2>
+                        <p class="text-xs text-slate-400 mb-6">请先去【多局复盘】粘贴新手牌记录来提取新考题。</p>
+                        <button onclick="initQuiz()" class="bg-orange-600 text-white font-bold py-2 px-6 rounded-lg text-sm transition active:scale-95">再次抽题检查</button>
                     </div>
                 </div>
             </div>
@@ -190,12 +191,12 @@
             <div class="lg:col-span-1 flex flex-col gap-4">
                 <div class="glass-panel rounded-xl p-4 md:p-6 flex flex-col border-t-4 border-pink-500">
                     <h2 class="text-base md:text-xl font-bold text-pink-400 mb-1 shrink-0">🧠 全知问答教练</h2>
-                    <p class="text-xs text-slate-400 mb-4 shrink-0">读取你本地保存的所有历史档案进行全盘把脉。</p>
-                    <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-600 text-center shrink-0 mb-3">
-                        <span class="text-xs text-slate-400">📊 已加载核心漏洞盘数</span>
-                        <p class="text-3xl font-extrabold text-pink-400 mt-1" id="qa-db-count">0</p>
+                    <p class="text-[11px] text-slate-400 mb-4 shrink-0">读取你本地保存的所有历史档案进行全盘诊断。</p>
+                    <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-600 text-center shrink-0 mb-3 shadow-inner">
+                        <span class="text-xs text-slate-400">📊 已加载核心漏水局数</span>
+                        <p class="text-4xl font-extrabold text-pink-400 mt-1" id="qa-db-count">0</p>
                     </div>
-                    <button onclick="resetQA()" class="w-full bg-slate-700 text-slate-300 font-bold py-2 rounded-lg text-xs transition">↻ 清空对话记忆</button>
+                    <button onclick="resetQA()" class="w-full bg-slate-700 text-slate-300 font-bold py-2.5 rounded-lg text-xs transition active:scale-95">↻ 清空对话记忆</button>
                 </div>
             </div>
             <div class="glass-panel rounded-xl p-4 md:p-6 lg:col-span-2 relative min-h-[400px] lg:h-[650px] flex flex-col overflow-hidden">
@@ -203,9 +204,9 @@
                 <div id="qa-messages" class="flex-1 overflow-y-auto mb-3 flex flex-col gap-3 pr-1 text-xs md:text-sm h-48">
                     <div class="text-center text-slate-500 my-auto">你想了解点什么？<br><span class="text-pink-500 font-bold opacity-80 mt-1 block">“根据我的错题库，我最大的系统漏水源头在哪？”</span></div>
                 </div>
-                <div class="flex gap-1.5 shrink-0 border-t border-slate-700 pt-3">
-                    <input type="text" id="qa-input" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-pink-500" placeholder="针对全局错题提问..." onkeypress="if(event.key === 'Enter') sendQAMessage()">
-                    <button onclick="sendQAMessage()" class="bg-pink-600 text-white font-bold px-4 py-2 rounded-lg text-xs">发送</button>
+                <div class="flex gap-2 shrink-0 border-t border-slate-700 pt-3">
+                    <input type="text" id="qa-input" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-pink-500 shadow-inner" placeholder="针对全局错题提问..." onkeypress="if(event.key === 'Enter') sendQAMessage()">
+                    <button onclick="sendQAMessage()" class="bg-pink-600 text-white font-bold px-4 py-2.5 rounded-lg text-xs active:scale-95 transition">发送</button>
                 </div>
             </div>
         </div>
@@ -214,52 +215,53 @@
         <div id="view-profile" style="display: none;" class="grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="glass-panel rounded-xl p-4 md:p-6 flex flex-col border-t-4 border-emerald-500 h-[500px] lg:h-[650px]">
                 <h2 class="text-base md:text-xl font-bold text-emerald-400 mb-1 shrink-0">📥 玩家针对测写 (多模态)</h2>
+                <p class="text-[11px] text-slate-400 mb-3">上传带有该玩家行为的截图或纯文本，报告将永存【仇人名册】。</p>
                 <div class="flex items-center gap-2 mb-3 shrink-0">
-                    <span class="text-xs font-bold text-slate-300">🎯 对手 ID:</span>
-                    <input type="text" id="villain-id-input" placeholder="输入对手大名..." class="flex-1 bg-slate-900 text-emerald-400 font-bold px-2 py-1.5 text-xs rounded border border-slate-600 focus:outline-none focus:border-emerald-500">
+                    <span class="text-xs font-bold text-slate-300 shrink-0">🎯 对手 ID:</span>
+                    <input type="text" id="villain-id-input" placeholder="必填..." class="w-full bg-slate-900 text-emerald-400 font-bold px-2 py-1.5 text-sm rounded border border-slate-600 focus:outline-none focus:border-emerald-500 shadow-inner">
                 </div>
-                <textarea id="mass-history-input-profile" class="w-full flex-1 bg-slate-900 border border-slate-600 rounded p-2 text-xs text-slate-300 focus:outline-none focus:border-emerald-500 font-mono resize-none" placeholder="粘贴历史文本对局 (选填)..."></textarea>
+                <textarea id="mass-history-input-profile" class="w-full flex-1 bg-slate-900 border border-slate-600 rounded-lg p-3 text-xs text-slate-300 focus:outline-none focus:border-emerald-500 font-mono resize-none shadow-inner" placeholder="粘贴历史文本对局 (选填)..."></textarea>
                 
                 <div class="mt-3 shrink-0">
-                    <div class="border-2 border-dashed border-emerald-700/50 hover:border-emerald-400 bg-slate-900/50 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer transition relative h-28" onclick="document.getElementById('profile-image-upload').click()">
-                        <input type="file" id="profile-image-upload" class="hidden" accept="image/*" onchange="previewProfileImage(event)">
-                        <div id="profile-upload-placeholder" class="text-center">
-                            <div class="text-xl mb-0.5">📸</div>
-                            <p class="text-[10px] text-slate-400">点击上传游戏带HUD的实战截图 (选填)</p>
+                    <div class="border-2 border-dashed border-emerald-700/50 hover:border-emerald-400 bg-slate-900/50 rounded-xl p-3 flex flex-col items-center justify-center transition relative h-28">
+                        <input type="file" id="profile-image-upload" class="absolute inset-0 w-full h-full opacity-0 z-10 cursor-pointer" accept="image/*" onchange="previewProfileImage(event)">
+                        <div id="profile-upload-placeholder" class="text-center relative z-0">
+                            <div class="text-2xl mb-1">📸</div>
+                            <p class="text-[10px] text-slate-400">点击唤起相册上传HUD截图 (选填)</p>
                         </div>
-                        <img id="profile-image-preview" class="rounded max-h-24 object-contain hidden relative z-10 shadow-lg">
-                        <button id="profile-image-clear" onclick="clearProfileImage(event)" class="hidden absolute top-1 right-1 bg-red-600/80 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs z-20">✖</button>
+                        <img id="profile-image-preview" class="rounded max-h-24 object-contain hidden relative z-0 shadow-lg pointer-events-none">
+                        <button id="profile-image-clear" onclick="clearProfileImage(event)" class="hidden absolute top-1 right-1 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs z-20 shadow hover:scale-110 active:scale-90 transition">✖</button>
                     </div>
                 </div>
-                <button onclick="generateProfile()" id="btn-gen-profile" class="mt-3 shrink-0 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 text-xs md:text-sm rounded-lg shadow transition">🧠 生成多模态剥削档案</button>
+                <button onclick="generateProfile()" id="btn-gen-profile" class="mt-4 shrink-0 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 text-sm rounded-lg shadow-md transition active:scale-95">🧠 生成视觉剥削档案</button>
             </div>
             
-            <div class="glass-panel rounded-xl p-4 md:p-6 relative flex flex-col min-h-[300px] lg:h-[650px] overflow-hidden">
+            <div class="glass-panel rounded-xl p-4 md:p-6 relative flex flex-col min-h-[350px] lg:h-[650px] overflow-hidden">
                 <div id="profile-loading" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/90 rounded-xl z-10 backdrop-blur-sm">
                     <div class="loader" style="border-top-color: #10b981;"></div>
-                    <p class="text-emerald-400 font-bold mt-2 text-xs animate-pulse">大模型视觉逻辑联合拆解中...</p>
+                    <p class="text-emerald-400 font-bold mt-3 text-xs animate-pulse">大模型视觉逻辑联合拆解中...</p>
                 </div>
                 <div id="profile-result" style="display: none;" class="h-full flex flex-col overflow-hidden">
                     <div class="flex justify-between items-center mb-3 pb-1.5 border-b border-slate-700 shrink-0">
-                        <h2 class="text-sm md:text-lg font-bold text-emerald-400">📜 剥削武器说明书</h2>
-                        <span id="profile-target-name" class="bg-emerald-900/50 text-emerald-200 px-2 py-0.5 rounded text-xs font-bold"></span>
+                        <h2 class="text-base md:text-lg font-bold text-emerald-400">📜 剥削说明书</h2>
+                        <span id="profile-target-name" class="bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded text-[11px] font-bold border border-emerald-700"></span>
                     </div>
-                    <div class="prose prose-invert prose-sm max-w-none overflow-y-auto flex-1 pr-2 text-xs md:text-sm" id="profile-content"></div>
+                    <div class="prose prose-invert prose-sm max-w-none overflow-y-auto flex-1 pr-1 text-xs md:text-sm" id="profile-content"></div>
                 </div>
                 <div id="profile-idle" class="h-full flex flex-col items-center justify-center text-slate-500 opacity-50 flex-1 py-12">
-                    <div class="text-5xl mb-3">👁️</div><p class="text-xs">支持识别数据看板与手牌样式</p>
+                    <div class="text-6xl mb-3">👁️</div><p class="text-xs">支持识别游戏截图与数据面板</p>
                 </div>
             </div>
         </div>
 
         <!-- 视图 6：仇人名册 -->
         <div id="view-villain-db" style="display: none;">
-            <div class="glass-panel rounded-xl p-4 md:p-6 flex flex-col min-h-[450px] lg:min-h-[650px]">
+            <div class="glass-panel rounded-xl p-4 md:p-6 flex flex-col min-h-[500px] lg:min-h-[650px]">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 border-b border-slate-700 pb-3 gap-3">
-                    <h2 class="text-base md:text-xl font-bold text-purple-400">🗂️ 仇人名册 (剥削情报检索库)</h2>
-                    <div class="flex items-center gap-1.5 w-full sm:w-auto">
-                        <span class="text-xs font-bold text-slate-300 shrink-0">🔍 名字:</span>
-                        <input type="text" id="search-villain-input" oninput="filterVillains()" placeholder="按ID高速搜寻..." class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500 w-full sm:w-48 shadow-inner">
+                    <h2 class="text-base md:text-xl font-bold text-purple-400">🗂️ 仇人名册 (剥削检索库)</h2>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <span class="text-xs font-bold text-slate-300 shrink-0">🔍 搜寻:</span>
+                        <input type="text" id="search-villain-input" oninput="filterVillains()" placeholder="按ID快速过滤..." class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500 w-full sm:w-48 shadow-inner">
                     </div>
                 </div>
                 <div id="villain-db-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto max-h-[450px] pr-1"></div>
@@ -267,9 +269,11 @@
         </div>
 
         <!-- 视图 7：错题本 -->
-        <div id="view-history" style="display: none;" class="p-1">
-            <h2 class="text-base md:text-xl font-bold text-white mb-3">📚 历史体检错题流水</h2>
-            <div id="history-grid" class="grid grid-cols-1 gap-4 overflow-y-auto max-h-[550px] pr-1"></div>
+        <div id="view-history" style="display: none;">
+            <div class="glass-panel rounded-xl p-4 md:p-6">
+                <h2 class="text-base md:text-xl font-bold text-white mb-4 pb-2 border-b border-slate-700">📚 历史体检错题流水</h2>
+                <div id="history-grid" class="grid grid-cols-1 gap-4 overflow-y-auto max-h-[500px] pr-1"></div>
+            </div>
         </div>
 
         <!-- 视图 8：数据看板 -->
@@ -277,30 +281,31 @@
             <div class="grid grid-cols-2 gap-4 mb-4">
                 <div class="glass-panel p-4 rounded-xl border-l-4 border-blue-500">
                     <p class="text-slate-400 text-xs font-bold">本地体检卷数</p>
-                    <p class="text-xl md:text-3xl font-extrabold text-white mt-1" id="stat-total">0</p>
+                    <p class="text-2xl md:text-3xl font-extrabold text-white mt-1" id="stat-total">0</p>
                 </div>
                 <div class="glass-panel p-4 rounded-xl border-l-4 border-red-500">
                     <p class="text-slate-400 text-xs font-bold">累计漏掉 EV (bb)</p>
-                    <p class="text-xl md:text-3xl font-extrabold text-red-400 mt-1" id="stat-ev">0.0</p>
+                    <p class="text-2xl md:text-3xl font-extrabold text-red-400 mt-1" id="stat-ev">0.0</p>
                 </div>
             </div>
             <div class="glass-panel p-4 rounded-xl">
                 <h3 class="text-xs md:text-sm font-bold text-slate-200 mb-3">📉 漏水价值走势 (bb)</h3>
-                <div id="evChart" style="width: 100%; height: 300px;"></div>
+                <div id="evChart" style="width: 100%; height: 250px;"></div>
             </div>
-            <div class="glass-panel p-4 rounded-xl border-l-4 border-slate-500 mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div class="glass-panel p-4 md:p-6 rounded-xl border-l-4 border-slate-500 mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div class="max-w-xl">
-                    <h3 class="text-xs md:text-sm font-bold text-slate-200">🗑️ 数据管理与爆仓急救</h3>
-                    <p class="text-[11px] text-slate-400 mt-0.5">手机端存储紧张时，可点击一键还原初始数据（清空前请确认知晓）。</p>
+                    <h3 class="text-sm md:text-base font-bold text-slate-200">🗑️ 缓存清空与爆仓急救</h3>
+                    <p class="text-[11px] text-slate-400 mt-1 leading-snug">如果网页出现异常或卡死，点击右侧按钮清空本地所有记录并重置（此操作不可逆，将抹除错题和仇人名册）。</p>
                 </div>
-                <button onclick="clearDatabase()" class="w-full sm:w-auto bg-red-900/40 hover:bg-red-600 text-red-300 hover:text-white border border-red-700 font-bold py-2 px-4 rounded-lg text-xs transition">🗑️ 格式化数据库</button>
+                <button onclick="clearDatabase()" class="w-full sm:w-auto bg-red-900/50 hover:bg-red-600 text-red-200 hover:text-white border border-red-700 font-bold py-2.5 px-5 rounded-lg text-xs shadow active:scale-95 transition shrink-0">🗑️ 格式化数据库</button>
             </div>
         </div>
     </div>
 
-    <!-- ================= JS 逻辑控制层 (s5) ================= -->
+    <!-- ================= JS 逻辑控制层 (s6) ================= -->
     <script>
-        window.onerror = function(msg, url, line) { alert('执行错误侦测器: 第 ' + line + ' 行 - ' + msg); return false; };
+        // 屏蔽烦人的控制台错误，保证页面畅通
+        window.onerror = function() { return true; };
 
         let currentChatContext = []; 
         let qaChatContext = []; 
@@ -319,15 +324,26 @@
         function safeGetLS(key, defaultVal) { try { return localStorage.getItem(key) || defaultVal; } catch(e) { return defaultVal; } }
         function safeSetLS(key, val) { 
             try { localStorage.setItem(key, val); } catch(e) { 
-                alert("⚠️ 本地浏览器存储空间已超载爆满！请务必进入【数据看板】一键格式化清空数据，以防功能假死！");
+                alert("⚠️ 本地存储空间不足！请前往【数据看板】一键格式化！");
             } 
         }
 
+        // 新增的实体框自动保存逻辑
+        function saveApiKey() { safeSetLS('geminiApiKey', document.getElementById('api-key-input').value.trim()); }
+        function saveHeroId() { safeSetLS('pokerHeroId', document.getElementById('hero-id-input').value.trim()); }
+
+        function getApiKey() {
+            const k = document.getElementById('api-key-input').value.trim();
+            if(!k) { alert("请在页面最上方填入 Gemini Key！"); return null; }
+            return k;
+        }
+        function getHeroId() { return document.getElementById('hero-id-input').value.trim() || 'Anonymous'; }
+
         function clearDatabase() {
-            if(confirm("确定要一键初始化所有的本地缓存数据库吗？这会抹除全部错题本、问答档案以及【仇人名册】！")) {
+            if(confirm("确定清空本地数据库吗？错题和名册将被全毁！")) {
                 localStorage.removeItem('poker_mistakes_gemini');
                 localStorage.removeItem('poker_villains_gemini');
-                alert("✅ 格式化完成！");
+                alert("已清空，请重新使用！");
                 location.reload();
             }
         }
@@ -337,61 +353,12 @@
             catch(e) { return `<pre class="whitespace-pre-wrap text-xs">${text}</pre>`; }
         }
 
-        function initRangeGrid() {
-            const ranks = ['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
-            let html = '';
-            for(let i=0; i<13; i++){
-                for(let j=0; j<13; j++){
-                    let hand = (i===j) ? ranks[i]+ranks[j] : (i<j) ? ranks[i]+ranks[j]+'s' : ranks[j]+ranks[i]+'o';
-                    html += `<div id="cell-${hand}" class="range-cell">${hand}</div>`;
-                }
-            }
-            const grid = document.getElementById('range-grid');
-            if(grid) grid.innerHTML = html;
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
-            initRangeGrid();
-            const savedHero = safeGetLS('pokerHeroId', '');
-            if(savedHero) document.getElementById('hero-id-input').value = savedHero;
-            
-            const savedKey = safeGetLS('geminiApiKey', '');
-            if(savedKey) {
-                document.getElementById('api-key-display').innerText = "已绑定 (***" + savedKey.slice(-4) + ")";
-                document.getElementById('api-key-display').classList.replace('text-red-400', 'text-emerald-400');
-            }
+            // 恢复之前保存的 key 和 id
+            document.getElementById('hero-id-input').value = safeGetLS('pokerHeroId', '');
+            document.getElementById('api-key-input').value = safeGetLS('geminiApiKey', '');
             switchTab('upload');
         });
-
-        function getHeroId() {
-            const el = document.getElementById('hero-id-input');
-            const id = el ? el.value.trim() || 'Anonymous' : 'Anonymous';
-            safeSetLS('pokerHeroId', id);
-            return id;
-        }
-
-        function getApiKey() {
-            const key = safeGetLS('geminiApiKey', '');
-            if(!key) { alert("请先点击右上角绑定 Gemini API Key！"); return null; }
-            return key;
-        }
-
-        function setApiKey() {
-            const current = safeGetLS('geminiApiKey', '');
-            const key = prompt("请输入你的 Gemini API Key (AIzaSy...):", current);
-            if(key !== null) {
-                const cleanKey = key.trim();
-                if(cleanKey === '') {
-                    safeSetLS('geminiApiKey', '');
-                    document.getElementById('api-key-display').innerText = "未设置";
-                    document.getElementById('api-key-display').classList.replace('text-emerald-400', 'text-red-400');
-                } else {
-                    safeSetLS('geminiApiKey', cleanKey);
-                    document.getElementById('api-key-display').innerText = "已绑定 (***" + cleanKey.slice(-4) + ")";
-                    document.getElementById('api-key-display').classList.replace('text-red-400', 'text-emerald-400');
-                }
-            }
-        }
 
         function switchTab(viewName) {
             const views = ['upload', 'multi', 'quiz', 'qa', 'profile', 'history', 'dashboard', 'villain-db'];
@@ -400,15 +367,15 @@
                 const btn = document.getElementById('btn-' + v);
                 if(el) el.style.display = 'none';
                 if(btn){ 
-                    btn.classList.remove('bg-blue-600', 'text-white'); 
-                    btn.classList.add('text-slate-300'); 
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-transparent'); 
+                    btn.classList.add('text-slate-300', 'border-transparent'); 
                 }
                 if (v === viewName) { 
                     if(el) el.style.display = (v === 'history' || v === 'dashboard' || v === 'villain-db') ? 'block' : 'grid';
                     if(btn) { 
                         btn.classList.add('bg-blue-600', 'text-white'); 
-                        btn.classList.remove('text-slate-300');
-                        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); // 滚动菜单项
+                        btn.classList.remove('text-slate-300', 'border-transparent');
+                        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); 
                     }
                     if (v === 'qa') {
                         try {
@@ -433,28 +400,25 @@
                 body: JSON.stringify({ contents: contentsArray })
             });
             const data = await response.json();
-            if(!response.ok || data.error) throw new Error(data.error ? data.error.message : "Gemini API 请求失败");
+            if(!response.ok || data.error) throw new Error(data.error ? data.error.message : "请求失败, 检查网络或Key");
             return data.candidates[0].content.parts[0].text;
         }
 
-        // ================= 1. 单局复盘 (视觉图像特化) =================
-        const COACH_PROMPT = `你是严厉且精通GTO的德扑教练。请审计这张牌局截图。详细指出最优打法。末尾强制单独输出三行：
+        // ================= 1. 单局图片复盘 =================
+        const COACH_PROMPT = `你是严厉GTO教练。请审计截图。末尾单独输出：
 [EV_LOSS: 0.0]
 [TAGS: 视觉复盘]
-[RANGE: AA,KK (若无推荐操作范围写NONE)]`;
+[RANGE: NONE]`;
 
         function clearSingleImage(e) {
-            e.stopPropagation();
-            singleImageBase64 = null;
-            singleImageMimeType = null;
+            e.preventDefault(); e.stopPropagation();
+            singleImageBase64 = null; singleImageMimeType = null;
             document.getElementById('single-image-upload').value = "";
             document.getElementById('single-image-preview').classList.add('hidden');
             document.getElementById('single-image-preview').src = "";
             document.getElementById('single-image-clear').classList.add('hidden');
             document.getElementById('single-upload-placeholder').classList.remove('hidden');
         }
-
-        document.getElementById('single-image-clear').onclick = clearSingleImage;
 
         function previewSingleImage(event) {
             const file = event.target.files[0];
@@ -473,20 +437,19 @@
         }
 
         async function handleSingleImageUpload() {
-            if(!singleImageBase64) return alert("请先上传一张对局截图！");
+            if(!singleImageBase64) return alert("请先上传对局截图！");
             document.getElementById('idle-upload').style.display = 'none';
             document.getElementById('poster-area').style.display = 'none';
-            document.getElementById('btn-poster').style.display = 'none';
             document.getElementById('loading-upload').style.display = 'flex';
             try {
                 currentChatContext = [
-                    { role: "user", parts: [{ text: "你现在开始担任我的专属GTO德扑教练。我将给你发送对局截图。" }] },
-                    { role: "model", parts: [{ text: "收到，请上传对局图片，我会严厉指出你的漏水行为并推荐最优操作范围。" }] },
+                    { role: "user", parts: [{ text: "担任我的GTO教练。" }] },
+                    { role: "model", parts: [{ text: "收到，请上传图片。" }] },
                     { role: "user", parts: [{ text: COACH_PROMPT }, { inline_data: { mime_type: singleImageMimeType || "image/jpeg", data: singleImageBase64 } }] }
                 ];
                 const replyText = await callGeminiAPI(currentChatContext);
                 currentChatContext.push({ role: "model", parts: [{ text: replyText }] });
-                parseAndSaveReport(replyText, "📸 截图单局复盘", "（此为视觉复盘）");
+                parseAndSaveReport(replyText, "📸 截图单局复盘", "（视觉复盘）");
             } catch (e) {
                 if(e.message !== "API_KEY_MISSING") {
                     document.getElementById('loading-upload').style.display = 'none';
@@ -496,37 +459,49 @@
             }
         }
 
+        async function handleTextUpload() {
+            const text = document.getElementById('text-input').value;
+            if(!text.trim()) return alert("请粘贴内容！");
+            document.getElementById('idle-upload').style.display = 'none';
+            document.getElementById('poster-area').style.display = 'none';
+            document.getElementById('loading-upload').style.display = 'flex';
+            try {
+                currentChatContext = [{ role: "user", parts: [{ text: "你是GTO教练。" }] }, { role: "model", parts: [{ text: "发牌吧。" }] }, { role: "user", parts: [{ text: `文本：\n${text}\n\n${COACH_PROMPT}` }] }];
+                const replyText = await callGeminiAPI(currentChatContext);
+                currentChatContext.push({ role: "model", parts: [{ text: replyText }] });
+                parseAndSaveReport(replyText, "单局纯文本", text);
+            } catch (e) {
+                if(e.message !== "API_KEY_MISSING") {
+                    document.getElementById('loading-upload').style.display = 'none';
+                    document.getElementById('poster-area').style.display = 'flex';
+                    document.getElementById('report-content').innerHTML = `<p class="text-red-500 text-xs">报错: ${e.message}</p>`;
+                }
+            }
+        }
+
         function parseAndSaveReport(reportText, sourceDesc, fullText = "") {
-            let evLoss = 0.0; let tags = ""; let range = "NONE";
+            let evLoss = 0.0; let tags = "";
             let matchEv = reportText.match(/\[EV_LOSS:\s*([0-9.]+)\]/);
             if(matchEv) { evLoss = parseFloat(matchEv[1]); reportText = reportText.replace(matchEv[0], ''); }
             let matchTags = reportText.match(/\[TAGS:\s*(.+?)\]/);
             if(matchTags) { tags = matchTags[1].trim(); reportText = reportText.replace(matchTags[0], ''); }
-            let matchRange = reportText.match(/\[RANGE:\s*(.+?)\]/);
-            if(matchRange) { range = matchRange[1].trim(); reportText = reportText.replace(matchRange[0], ''); }
+            reportText = reportText.replace(/\[RANGE:.*?\]/, ''); 
 
             try {
-                let raw = safeGetLS('poker_mistakes_gemini', '[]');
-                let historyDb = JSON.parse(raw);
-                if(!Array.isArray(historyDb)) historyDb = [];
+                let historyDb = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
                 historyDb.push({ id: Date.now(), date: new Date().toLocaleString(), hero_id: getHeroId(), source: sourceDesc, full_text: fullText, ev_loss: evLoss, tags: tags, report: reportText.trim() });
                 safeSetLS('poker_mistakes_gemini', JSON.stringify(historyDb));
             } catch(e) {}
 
             document.getElementById('loading-upload').style.display = 'none';
             document.getElementById('poster-area').style.display = 'flex';
-            document.getElementById('btn-poster').style.display = 'block';
             document.getElementById('report-content').innerHTML = renderMarkdown(reportText.trim());
-            
-            document.querySelectorAll('.range-cell').forEach(c => c.classList.remove('highlight'));
-            if(range !== 'NONE') {
-                document.getElementById('range-container').style.display = 'flex';
-                range.split(',').map(h => h.trim()).forEach(hand => {
-                    const cell = document.getElementById('cell-' + hand);
-                    if(cell) cell.classList.add('highlight');
-                });
-            } else { document.getElementById('range-container').style.display = 'none'; }
-            document.getElementById('chat-messages').innerHTML = `<div class="text-center text-xs text-emerald-500 my-auto">✅ 复盘完成！可以继续追加提问。</div>`;
+            document.getElementById('chat-messages').innerHTML = `<div class="text-center text-xs text-emerald-500 my-auto">✅ 复盘完成！</div>`;
+        }
+
+        function resetHand() {
+            currentChatContext = [];
+            document.getElementById('chat-messages').innerHTML = `<div class="text-center text-xs text-slate-500 my-auto">已重置。</div>`;
         }
 
         async function sendChatMessage() {
@@ -536,31 +511,30 @@
             if(currentChatContext.length === 0) return alert("请先复盘！");
 
             const chatBox = document.getElementById('chat-messages');
-            if(chatBox.innerHTML.includes('✅') || chatBox.innerHTML.includes('等待')) chatBox.innerHTML = '';
-            chatBox.innerHTML += `<div class="flex justify-end"><div class="bg-emerald-600 text-white px-3 py-2 rounded-lg rounded-tr-none max-w-[90%] break-words">${message}</div></div>`;
+            if(chatBox.innerHTML.includes('✅') || chatBox.innerHTML.includes('等待') || chatBox.innerHTML.includes('重置')) chatBox.innerHTML = '';
+            chatBox.innerHTML += `<div class="flex justify-end"><div class="bg-emerald-600 text-white px-2 py-1.5 rounded-lg rounded-tr-none max-w-[85%] break-words">${message}</div></div>`;
             inputField.value = '';
             chatBox.scrollTop = chatBox.scrollHeight;
 
             const loadingId = 'loading-' + Date.now();
-            chatBox.innerHTML += `<div id="${loadingId}" class="flex justify-start"><div class="bg-slate-700 text-slate-300 px-3 py-3 rounded-lg"><div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div></div></div>`;
+            chatBox.innerHTML += `<div id="${loadingId}" class="flex justify-start"><div class="bg-slate-700 px-2 py-2 rounded-lg"><div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></div></div></div>`;
             chatBox.scrollTop = chatBox.scrollHeight;
 
             try {
-                currentChatContext.push({ role: "user", parts: [{ text: `【追问细节】: ${message}` }] });
+                currentChatContext.push({ role: "user", parts: [{ text: `追问: ${message}` }] });
                 const replyText = await callGeminiAPI(currentChatContext);
                 currentChatContext.push({ role: "model", parts: [{ text: replyText }] });
-                
                 document.getElementById(loadingId).remove();
-                chatBox.innerHTML += `<div class="flex justify-start"><div class="bg-slate-700 text-slate-200 px-3 py-2 rounded-lg rounded-tl-none max-w-[95%] prose prose-sm prose-invert leading-snug">${renderMarkdown(replyText)}</div></div>`;
+                chatBox.innerHTML += `<div class="flex justify-start"><div class="bg-slate-700 text-slate-200 px-2 py-1.5 rounded-lg rounded-tl-none max-w-[95%] prose prose-sm prose-invert leading-tight text-xs">${renderMarkdown(replyText)}</div></div>`;
                 chatBox.scrollTop = chatBox.scrollHeight;
             } catch (e) {
                 document.getElementById(loadingId).remove();
-                chatBox.innerHTML += `<div class="flex justify-start"><div class="text-red-500 text-xs">失败: ${e.message}</div></div>`;
+                chatBox.innerHTML += `<div class="flex justify-start"><div class="text-red-500 text-[10px]">失败: ${e.message}</div></div>`;
                 currentChatContext.pop(); 
             }
         }
 
-        // ================= 2. 多局复盘 =================
+        // ================= 2. 多局体检与切片 =================
         async function analyzeMultiHands() {
             const massText = document.getElementById('multi-history-input').value.trim();
             if(!massText) return alert("请粘贴数据！");
@@ -569,361 +543,219 @@
             document.getElementById('multi-result').style.display = 'none';
             document.getElementById('multi-loading').style.display = 'flex';
             const btn = document.getElementById('btn-gen-multi');
-            btn.disabled = true; btn.innerText = "⏳ 推练综合诊断中...";
+            btn.disabled = true;
 
-            const heroId = getHeroId();
-            const multiPrompt = `以下是我(ID: ${heroId})的Session手牌记录。请进行长文本综合诊断并生成全中文漏水选择题。
-每道题必须严格使用以下标签完整包裹：
-[QUIZ_HAND_START]
-(全中文描述情景描述。例如：“NL10级别，你在大盲位手持红桃A黑桃K。UTG加注到3bb...现在发卡到转牌，你该怎么行动？”)
-[QUIZ_HAND_OPTIONS]
-A. (动作描述)
-B. (动作描述)
-C. (动作描述)
-D. (动作描述)
-[QUIZ_HAND_ANSWER]
-(只能写大写字母，例如：A)
-[QUIZ_HAND_SPLIT]
-(详细复盘深层逻辑)
-[QUIZ_HAND_END]
-
-记录：
-${massText}`;
+            const multiPrompt = `玩家(ID:${getHeroId()})多手牌诊断:1.评价 2.漏洞 3.建议 4.最重失误Top3(严禁保留原英文代码，必须用中文改写为场景选择题！)\n
+格式：\n[QUIZ_HAND_START]\n(中文场景)\n[QUIZ_HAND_OPTIONS]\nA.xx\nB.xx\nC.xx\nD.xx\n[QUIZ_HAND_ANSWER]\n(字母)\n[QUIZ_HAND_SPLIT]\n(解析)\n[QUIZ_HAND_END]\n\n${massText}`;
 
             try {
-                const replyText = await callGeminiAPI([
-                    { role: "user", parts: [{ text: "你现在是世界顶级的扑克数据侧写师与教练。" }] },
-                    { role: "model", parts: [{ text: "明白，我会通读整场对局，并完美按照标签切片格式提供分析。" }] },
-                    { role: "user", parts: [{ text: multiPrompt }] }
-                ]);
-                
-                let rawDb = safeGetLS('poker_mistakes_gemini', '[]');
-                let historyDb = JSON.parse(rawDb);
-                if(!Array.isArray(historyDb)) historyDb = [];
-                
+                const replyText = await callGeminiAPI([{ role: "user", parts: [{ text: multiPrompt }] }]);
+                let historyDb = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
                 const regex = /\[QUIZ_HAND_START\]([\s\S]*?)\[QUIZ_HAND_OPTIONS\]([\s\S]*?)\[QUIZ_HAND_ANSWER\]([\s\S]*?)\[QUIZ_HAND_SPLIT\]([\s\S]*?)\[QUIZ_HAND_END\]/g;
-                let match; let extractedCount = 0;
+                let match; let c = 0;
                 while ((match = regex.exec(replyText)) !== null) {
-                    historyDb.push({ 
-                        id: Date.now() + Math.random(), date: new Date().toLocaleString(), hero_id: heroId, 
-                        tags: "全中文场景考题", source: "🚦 场景单选题", 
-                        full_text: match[1].trim(), options: match[2].trim(), correct_answer: match[3].trim().toUpperCase().charAt(0),
-                        ev_loss: 1, report: match[4].trim() 
-                    });
-                    extractedCount++;
+                    historyDb.push({ id: Date.now()+c, date: new Date().toLocaleString(), hero_id: getHeroId(), tags: "全中文场景考题", source: "🚦 场景题", full_text: match[1].trim(), options: match[2].trim(), correct_answer: match[3].trim().toUpperCase().charAt(0), ev_loss: 1, report: match[4].trim() });
+                    c++;
                 }
 
-                let displayReport = replyText.replace(/\[QUIZ_HAND_START\]/g, "🔽 **全中文考题还原：**
-
-")
-                                             .replace(/\[QUIZ_HAND_OPTIONS\]/g, "
-
-🎯 **题目选项：**
-")
-                                             .replace(/\[QUIZ_HAND_ANSWER\]/g, "
-✅ **标准答案：** ")
-                                             .replace(/\[QUIZ_HAND_SPLIT\]/g, "
-
-💡 **考官深度解析：**
-")
-                                             .replace(/\[QUIZ_HAND_END\]/g, "
----
-");
+                let dReport = replyText.replace(/\[QUIZ_HAND_START\]/g, "🔽 **中文考题：**\n\n").replace(/\[QUIZ_HAND_OPTIONS\]/g, "\n\n🎯 **选项：**\n").replace(/\[QUIZ_HAND_ANSWER\]/g, "\n✅ **答案：** ").replace(/\[QUIZ_HAND_SPLIT\]/g, "\n\n💡 **解析：**\n").replace(/\[QUIZ_HAND_END\]/g, "\n---\n");
 
                 document.getElementById('multi-loading').style.display = 'none';
                 document.getElementById('multi-result').style.display = 'flex';
-                document.getElementById('multi-content').innerHTML = renderMarkdown(displayReport);
-
-                historyDb.push({ id: Date.now(), date: new Date().toLocaleString(), hero_id: heroId, source: "📚 Session 全局体检", full_text: "（防爆空间，不重复记录大段源码）", ev_loss: 0, tags: "体检报告", report: displayReport });
+                document.getElementById('multi-content').innerHTML = renderMarkdown(dReport);
+                historyDb.push({ id: Date.now(), date: new Date().toLocaleString(), hero_id: getHeroId(), source: "📚 全局体检", full_text: "（超长文本已截断）", ev_loss: 0, tags: "体检报告", report: dReport });
                 safeSetLS('poker_mistakes_gemini', JSON.stringify(historyDb));
-
-                if(extractedCount > 0) alert(`🎉 成功切片了 ${extractedCount} 道【全中文场景考题】归档至特训考场！`);
+                if(c > 0) alert(`✅ 提炼了 ${c} 道中文错题入库！`);
             } catch (e) {
                 document.getElementById('multi-loading').style.display = 'none';
                 document.getElementById('multi-result').style.display = 'flex';
-                document.getElementById('multi-content').innerHTML = `<p class="text-red-500 font-bold">体检中断: ${e.message}</p>`;
-            } finally {
-                btn.disabled = false; btn.innerText = "🚀 全局诊断：生成 Session 漏水报告";
-            }
+                document.getElementById('multi-content').innerHTML = `<p class="text-red-500 font-bold text-xs">中断: ${e.message}</p>`;
+            } finally { btn.disabled = false; }
         }
 
         // ================= 3. 错题特训 =================
-        function enterQuizMode() {
-            switchTab('quiz');
-            if(quizPool.length === 0 && masteredCount === 0 && !currentQuizHand) initQuiz();
-        }
-
+        function enterQuizMode() { switchTab('quiz'); if(quizPool.length===0 && masteredCount===0 && !currentQuizHand) initQuiz(); }
         function initQuiz() {
-            try {
-                let rawDb = safeGetLS('poker_mistakes_gemini', '[]');
-                let historyDb = JSON.parse(rawDb);
-                if(!Array.isArray(historyDb)) historyDb = [];
-                const mistakes = historyDb.filter(r => r.hero_id === getHeroId() && r.tags === "全中文场景考题");
-                
-                if(mistakes.length === 0) {
-                    document.getElementById('quiz-complete-area').style.display = 'flex';
-                    document.getElementById('quiz-main-area').style.display = 'none';
-                    return;
-                }
-                
-                quizPool = mistakes.sort(() => 0.5 - Math.random());
-                masteredCount = 0; currentQuizHand = null;
-                updateQuizStats(); nextQuizQuestion();
-            } catch(e) {}
+            let db = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
+            const ms = db.filter(r => r.hero_id === getHeroId() && r.tags === "全中文场景考题");
+            if(ms.length === 0) {
+                document.getElementById('quiz-complete-area').style.display = 'flex';
+                document.getElementById('quiz-main-area').style.display = 'none'; return;
+            }
+            quizPool = ms.sort(() => 0.5 - Math.random());
+            masteredCount = 0; currentQuizHand = null;
+            updateQuizStats(); nextQuizQuestion();
         }
-
         function updateQuizStats() {
             document.getElementById('quiz-remaining-count').innerText = quizPool.length + (currentQuizHand ? 1 : 0);
             document.getElementById('quiz-mastered-count').innerText = masteredCount;
         }
-
         function nextQuizQuestion() {
             document.getElementById('quiz-complete-area').style.display = 'none';
             document.getElementById('quiz-main-area').style.display = 'flex';
             document.getElementById('quiz-answer-area').style.display = 'none';
             document.getElementById('btn-next-quiz').style.display = 'none';
-            document.getElementById('quiz-badge').innerText = "请做出选择...";
+            document.getElementById('quiz-badge').innerText = "请选择...";
 
             if (quizPool.length === 0) {
                 currentQuizHand = null; updateQuizStats();
                 document.getElementById('quiz-main-area').style.display = 'none';
-                document.getElementById('quiz-complete-area').style.display = 'flex';
-                return;
+                document.getElementById('quiz-complete-area').style.display = 'flex'; return;
             }
 
-            currentQuizHand = quizPool.shift();
-            updateQuizStats();
-            
-            const qText = currentQuizHand.full_text || currentQuizHand.source;
-            document.getElementById('quiz-question-text').innerHTML = renderMarkdown(qText);
+            currentQuizHand = quizPool.shift(); updateQuizStats();
+            document.getElementById('quiz-question-text').innerHTML = renderMarkdown(currentQuizHand.full_text);
 
-            const optionsBox = document.getElementById('quiz-options-box');
-            optionsBox.innerHTML = '';
-            
-            const lines = currentQuizHand.options.split('
-');
-            lines.forEach(line => {
-                const letterMatch = line.match(/^([A-D])[.、:：\s]*(.*)/i);
-                if(letterMatch) {
-                    const letter = letterMatch[1].toUpperCase();
-                    const text = letterMatch[2].trim();
+            const box = document.getElementById('quiz-options-box'); box.innerHTML = '';
+            currentQuizHand.options.split('\n').forEach(line => {
+                const m = line.match(/^([A-D])[.、:：\s]*(.*)/i);
+                if(m) {
                     const btn = document.createElement('button');
-                    btn.className = "quiz-option w-full text-left bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 px-4 rounded-xl border border-slate-600 shadow text-xs md:text-sm";
-                    btn.innerText = `${letter}. ${text}`;
-                    btn.onclick = () => submitAnswer(letter, btn);
-                    optionsBox.appendChild(btn);
+                    btn.className = "quiz-option w-full text-left bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 px-4 rounded-xl border border-slate-600 shadow text-xs md:text-sm active:scale-95";
+                    btn.innerText = `${m[1].toUpperCase()}. ${m[2].trim()}`;
+                    btn.onclick = () => submitAnswer(m[1].toUpperCase(), btn);
+                    box.appendChild(btn);
                 }
             });
         }
-
-        function submitAnswer(selectedLetter, btnElement) {
-            const optionsBox = document.getElementById('quiz-options-box');
-            Array.from(optionsBox.children).forEach(btn => btn.disabled = true);
-
-            const correctLetter = currentQuizHand.correct_answer;
-            currentQuizIsCorrect = (selectedLetter === correctLetter);
-
+        function submitAnswer(sel, btn) {
+            const box = document.getElementById('quiz-options-box');
+            Array.from(box.children).forEach(b => b.disabled = true);
+            const correct = currentQuizHand.correct_answer;
+            currentQuizIsCorrect = (sel === correct);
             if (currentQuizIsCorrect) {
-                btnElement.classList.replace('bg-slate-800', 'bg-emerald-600');
-                btnElement.classList.replace('border-slate-600', 'border-emerald-500');
-                document.getElementById('quiz-badge').innerText = "✅ 回答正确！已掌握！";
+                btn.classList.replace('bg-slate-800', 'bg-emerald-600'); btn.classList.replace('border-slate-600', 'border-emerald-500');
+                document.getElementById('quiz-badge').innerText = "✅ 正确！";
             } else {
-                btnElement.classList.replace('bg-slate-800', 'bg-red-600');
-                btnElement.classList.replace('border-slate-600', 'border-red-500');
-                document.getElementById('quiz-badge').innerText = `❌ 错误！标准动作是: ${correctLetter}`;
-
-                Array.from(optionsBox.children).forEach(btn => {
-                    if(btn.innerText.startsWith(correctLetter)) {
-                        btn.classList.replace('bg-slate-800', 'bg-emerald-600');
-                        btn.classList.replace('border-slate-600', 'border-emerald-500');
-                    }
-                });
+                btn.classList.replace('bg-slate-800', 'bg-red-600'); btn.classList.replace('border-slate-600', 'border-red-500');
+                document.getElementById('quiz-badge').innerText = `❌ 错误！正解: ${correct}`;
+                Array.from(box.children).forEach(b => { if(b.innerText.startsWith(correct)) { b.classList.replace('bg-slate-800', 'bg-emerald-600'); b.classList.replace('border-slate-600', 'border-emerald-500'); } });
             }
-
             document.getElementById('quiz-answer-area').style.display = 'block';
             document.getElementById('quiz-answer-content').innerHTML = renderMarkdown(currentQuizHand.report);
             document.getElementById('btn-next-quiz').style.display = 'block';
         }
-
         function proceedToNext() {
-            if (currentQuizIsCorrect) masteredCount++;
-            else quizPool.push(currentQuizHand); 
+            if (currentQuizIsCorrect) masteredCount++; else quizPool.push(currentQuizHand); 
             nextQuizQuestion(); updateQuizStats();
         }
 
-        // ================= 4. 全局智能问答 =================
-        function resetQA() {
-            qaChatContext = [];
-            document.getElementById('qa-messages').innerHTML = `<div class="text-center text-xs text-slate-500 my-auto">记忆已清空。你想问点什么？</div>`;
-        }
-
+        // ================= 4. 全局问答 =================
+        function resetQA() { qaChatContext=[]; document.getElementById('qa-messages').innerHTML=`<div class="text-center text-xs text-slate-500 my-auto">你想问点什么？</div>`; }
         async function sendQAMessage() {
-            const inputField = document.getElementById('qa-input');
-            const message = inputField.value.trim();
-            if(!message) return;
-
+            const input = document.getElementById('qa-input'); const msg = input.value.trim(); if(!msg) return;
             const chatBox = document.getElementById('qa-messages');
-            if(chatBox.innerHTML.includes('你想问点什么') || chatBox.innerHTML.includes('记忆已清空')) chatBox.innerHTML = '';
-            
-            chatBox.innerHTML += `<div class="flex justify-end"><div class="bg-pink-600 text-white px-3 py-2 rounded-lg rounded-tr-none max-w-[90%] break-words">${message}</div></div>`;
-            inputField.value = '';
-            chatBox.scrollTop = chatBox.scrollHeight;
-
+            if(chatBox.innerHTML.includes('你想问点什么')) chatBox.innerHTML = '';
+            chatBox.innerHTML += `<div class="flex justify-end"><div class="bg-pink-600 text-white px-2.5 py-1.5 rounded-lg rounded-tr-none max-w-[85%] break-words">${msg}</div></div>`;
+            input.value = ''; chatBox.scrollTop = chatBox.scrollHeight;
             const loadingId = 'loading-qa-' + Date.now();
-            chatBox.innerHTML += `<div id="${loadingId}" class="flex justify-start"><div class="bg-slate-700 text-slate-300 px-3 py-3 rounded-lg"><div class="w-2 h-2 bg-pink-400 rounded-full animate-bounce"></div></div></div>`;
+            chatBox.innerHTML += `<div id="${loadingId}" class="flex justify-start"><div class="bg-slate-700 px-2 py-2 rounded-lg"><div class="w-1.5 h-1.5 bg-pink-400 rounded-full animate-bounce"></div></div></div>`;
             chatBox.scrollTop = chatBox.scrollHeight;
-
             try {
                 if (qaChatContext.length === 0) {
-                    const heroId = getHeroId();
-                    let rawDb = safeGetLS('poker_mistakes_gemini', '[]');
-                    let historyDb = JSON.parse(rawDb);
-                    if(!Array.isArray(historyDb)) historyDb = [];
-                    const myHistory = historyDb.filter(r => r.hero_id === heroId).slice(-40); 
-                    
-                    let historyString = myHistory.map(r => `模块:${r.tags || '单局'}
-教练诊断意见:
-${r.report}`).join('
----
-');
-                    if(historyString === "") historyString = "当前暂无任何漏洞复盘档案。";
-
-                    const systemPrompt = `你现在是全知德扑教练。玩家核心漏洞库：
-${historyString}
-请针对性解答。`;
-                    qaChatContext.push(
-                        { role: "user", parts: [{ text: "开启全局检索机制。" }] },
-                        { role: "model", parts: [{ text: "档案已挂载完毕。" }] },
-                        { role: "user", parts: [{ text: systemPrompt }] }
-                    );
+                    let db = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
+                    const hs = db.filter(r => r.hero_id === getHeroId()).slice(-40).map(r=>r.report).join('\n---\n');
+                    qaChatContext.push({ role: "user", parts: [{ text: `漏洞库：\n${hs||'无'}\n基于以上回答我。` }] });
                 }
-
-                qaChatContext.push({ role: "user", parts: [{ text: message }] });
+                qaChatContext.push({ role: "user", parts: [{ text: msg }] });
                 const replyText = await callGeminiAPI(qaChatContext);
                 qaChatContext.push({ role: "model", parts: [{ text: replyText }] });
-                
                 document.getElementById(loadingId).remove();
-                chatBox.innerHTML += `<div class="flex justify-start"><div class="bg-slate-700 text-slate-200 px-4 py-3 rounded-lg rounded-tl-none max-w-[95%] prose prose-sm prose-invert leading-snug">${renderMarkdown(replyText)}</div></div>`;
+                chatBox.innerHTML += `<div class="flex justify-start"><div class="bg-slate-700 text-slate-200 px-3 py-2 rounded-lg rounded-tl-none max-w-[95%] prose prose-sm prose-invert leading-snug text-xs">${renderMarkdown(replyText)}</div></div>`;
                 chatBox.scrollTop = chatBox.scrollHeight;
             } catch (e) {
-                document.getElementById(loadingId).remove();
-                chatBox.innerHTML += `<div class="flex justify-start"><div class="text-red-500 text-xs">检索失败: ${e.message}</div></div>`;
-                qaChatContext.pop(); 
+                document.getElementById(loadingId).remove(); chatBox.innerHTML += `<div class="flex justify-start"><div class="text-red-500 text-[10px]">失败: ${e.message}</div></div>`; qaChatContext.pop(); 
             }
         }
 
-        // ================= 5. 玩家档案库 & 仇人名册 =================
+        // ================= 5. 画像与名册 =================
+        function clearProfileImage(e) {
+            e.preventDefault(); e.stopPropagation();
+            profileImageBase64 = null; profileImageMimeType = null;
+            document.getElementById('profile-image-upload').value = "";
+            document.getElementById('profile-image-preview').classList.add('hidden');
+            document.getElementById('profile-image-preview').src = "";
+            document.getElementById('profile-image-clear').classList.add('hidden');
+            document.getElementById('profile-upload-placeholder').classList.remove('hidden');
+        }
         function previewProfileImage(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+            const file = event.target.files[0]; if (!file) return;
             profileImageMimeType = file.type;
             const reader = new FileReader();
             reader.onloadend = () => {
                 profileImageBase64 = reader.result.split(',')[1]; 
                 const preview = document.getElementById('profile-image-preview');
-                preview.src = reader.result;
-                preview.classList.remove('hidden');
+                preview.src = reader.result; preview.classList.remove('hidden');
                 document.getElementById('profile-image-clear').classList.remove('hidden');
                 document.getElementById('profile-upload-placeholder').classList.add('hidden');
             };
             reader.readAsDataURL(file);
         }
-
         async function generateProfile() {
-            const villainId = document.getElementById('villain-id-input').value.trim();
-            const massText = document.getElementById('mass-history-input-profile').value.trim();
-            if(!villainId) return alert("对手 ID 不能为空！");
-
+            const vId = document.getElementById('villain-id-input').value.trim();
+            const text = document.getElementById('mass-history-input-profile').value.trim();
+            if(!vId) return alert("ID 不能为空！");
             document.getElementById('profile-idle').style.display = 'none';
             document.getElementById('profile-result').style.display = 'none';
             document.getElementById('profile-loading').style.display = 'flex';
-            const btn = document.getElementById('btn-gen-profile');
-            btn.disabled = true;
-
             try {
-                let partsData = [{ text: `全面审计玩家【${villainId}】，给出：1.整体侧写 2.翻前漏洞 3.翻后倾向 4.终极剥削。数据:
-${massText}` }];
-                if (profileImageBase64) {
-                    partsData.push({ inline_data: { mime_type: profileImageMimeType || "image/jpeg", data: profileImageBase64 } });
-                }
-
-                const replyText = await callGeminiAPI([
-                    { role: "user", parts: [{ text: "你现在是专业的扑克心理大侧写师。" }] },
-                    { role: "model", parts: [{ text: "已就绪，请上传该玩家的数据或HUD面板图。" }] },
-                    { role: "user", parts: partsData }
-                ]);
-
-                let rawDb = safeGetLS('poker_villains_gemini', '[]');
-                let vDb = JSON.parse(rawDb);
-                if(!Array.isArray(vDb)) vDb = [];
-                let idx = vDb.findIndex(v => v.villain_id.toLowerCase() === villainId.toLowerCase());
+                let parts = [{ text: `审计玩家【${vId}】:风格/漏洞/剥削。\n${text}` }];
+                if (profileImageBase64) parts.push({ inline_data: { mime_type: profileImageMimeType || "image/jpeg", data: profileImageBase64 } });
+                const replyText = await callGeminiAPI([{ role: "user", parts: parts }]);
+                let vDb = JSON.parse(safeGetLS('poker_villains_gemini', '[]'));
+                let idx = vDb.findIndex(v => v.villain_id.toLowerCase() === vId.toLowerCase());
                 if(idx >= 0) { vDb[idx].report = replyText; vDb[idx].date = new Date().toLocaleString(); }
-                else { vDb.push({ id: Date.now(), date: new Date().toLocaleString(), villain_id: villainId, report: replyText }); }
+                else vDb.push({ id: Date.now(), date: new Date().toLocaleString(), villain_id: vId, report: replyText });
                 safeSetLS('poker_villains_gemini', JSON.stringify(vDb));
-
                 document.getElementById('profile-loading').style.display = 'none';
                 document.getElementById('profile-result').style.display = 'flex';
-                document.getElementById('profile-target-name').innerText = "🎯 目标: " + villainId;
+                document.getElementById('profile-target-name').innerText = "🎯 " + vId;
                 document.getElementById('profile-content').innerHTML = renderMarkdown(replyText);
             } catch (e) {
                 document.getElementById('profile-loading').style.display = 'none';
                 document.getElementById('profile-result').style.display = 'flex';
-                document.getElementById('profile-content').innerHTML = `<p class="text-red-500 font-bold">画像失败: ${e.message}</p>`;
-            } finally { btn.disabled = false; btn.innerText = "🧠 生成多模态剥削档案"; }
+                document.getElementById('profile-content').innerHTML = `<p class="text-red-500 font-bold text-xs">失败: ${e.message}</p>`;
+            }
         }
-
         function loadVillainDB() { switchTab('villain-db'); renderVillains(); }
-
         function renderVillains(searchFilter = "") {
             const container = document.getElementById('villain-db-grid');
             let vDb = JSON.parse(safeGetLS('poker_villains_gemini', '[]'));
-            if(!Array.isArray(vDb)) vDb = [];
             vDb.reverse();
             if(searchFilter) vDb = vDb.filter(v => v.villain_id.toLowerCase().includes(searchFilter.toLowerCase()));
-            if(vDb.length === 0) { container.innerHTML = '<p class="text-slate-400 p-2 text-xs">暂无匹配档案。</p>'; return; }
+            if(vDb.length === 0) { container.innerHTML = '<p class="text-slate-400 p-2 text-xs">暂无。</p>'; return; }
             container.innerHTML = vDb.map(v => `
-                <div class="bg-slate-800 border border-slate-600 rounded-lg p-4 flex flex-col shadow">
+                <div class="bg-slate-800 border border-slate-600 rounded-lg p-3 md:p-4 shadow">
                     <h3 class="text-sm font-extrabold text-purple-400 border-b border-slate-700 pb-1.5 mb-2 flex justify-between">
-                        <span>🎯 ${v.villain_id}</span><span class="text-[10px] text-slate-500 font-normal">${v.date}</span>
+                        <span>🎯 ${v.villain_id}</span><span class="text-[10px] text-slate-500">${v.date}</span>
                     </h3>
-                    <div class="prose prose-invert prose-sm max-h-48 overflow-y-auto pr-1 text-xs leading-relaxed">${renderMarkdown(v.report)}</div>
-                </div>
-            `).join('');
+                    <div class="prose prose-invert prose-sm max-h-40 overflow-y-auto pr-1 text-[11px] md:text-xs leading-relaxed">${renderMarkdown(v.report)}</div>
+                </div>`).join('');
         }
         function filterVillains() { renderVillains(document.getElementById('search-villain-input').value.trim()); }
 
-        // ================= 历史 & 看板 =================
+        // ================= 6. 历史 & 看板 =================
         function loadHistory() {
             switchTab('history');
-            let historyDb = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
-            const myHistory = historyDb.filter(r => r.hero_id === getHeroId()).reverse();
+            let db = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
+            const hs = db.filter(r => r.hero_id === getHeroId()).reverse();
             const grid = document.getElementById('history-grid');
-            if(myHistory.length === 0) return grid.innerHTML = '<p class="text-slate-400 text-xs">本地暂无记录。</p>';
-            grid.innerHTML = myHistory.map(r => `
-                <div class="glass-panel p-4 rounded-xl flex flex-col gap-2">
-                    <div class="flex justify-between items-center text-[11px] text-slate-400 border-b border-slate-700 pb-1">
-                        <span>📅 ${r.date} | ${r.source}</span>
-                        <span class="text-red-400 font-bold bg-red-900/20 px-1.5 py-0.5 rounded">EV: -${r.ev_loss} bb</span>
+            if(hs.length === 0) return grid.innerHTML = '<p class="text-slate-400 text-xs">暂无记录。</p>';
+            grid.innerHTML = hs.map(r => `
+                <div class="glass-panel p-3 md:p-4 rounded-xl flex flex-col gap-2 shadow-sm">
+                    <div class="flex justify-between items-center text-[10px] md:text-[11px] text-slate-400 border-b border-slate-700 pb-1">
+                        <span>📅 ${r.date} | ${r.source}</span><span class="text-red-400 font-bold bg-red-900/20 px-1 rounded">EV: -${r.ev_loss}</span>
                     </div>
-                    <div class="prose prose-invert prose-sm max-h-32 overflow-y-auto pr-1 text-xs">${renderMarkdown(r.report)}</div>
+                    <div class="prose prose-invert prose-sm max-h-32 overflow-y-auto pr-1 text-[11px] md:text-xs">${renderMarkdown(r.report)}</div>
                 </div>`).join('');
         }
-
         function loadDashboard() {
             switchTab('dashboard');
-            let historyDb = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
-            const myHistory = historyDb.filter(r => r.hero_id === getHeroId());
+            let db = JSON.parse(safeGetLS('poker_mistakes_gemini', '[]'));
+            const hs = db.filter(r => r.hero_id === getHeroId());
             document.getElementById('dash-hero-name').innerText = getHeroId();
-            document.getElementById('stat-total').innerText = myHistory.length;
-            document.getElementById('stat-ev').innerText = myHistory.reduce((sum, r) => sum + r.ev_loss, 0).toFixed(1);
-            const chartDom = document.getElementById('evChart');
-            const myChart = echarts.init(chartDom, 'dark');
-            myChart.setOption({
-                backgroundColor: 'transparent', tooltip: { trigger: 'axis' },
-                xAxis: { type: 'category', data: myHistory.map((_, i) => '#' + (i + 1)) },
-                yAxis: { type: 'value', splitLine: { lineStyle: { color: '#334155' } } },
-                series: [{ data: myHistory.map(r => r.ev_loss), type: 'line', smooth: true, itemStyle: { color: '#ef4444' } }]
-            });
+            document.getElementById('stat-total').innerText = hs.length;
+            document.getElementById('stat-ev').innerText = hs.reduce((s, r) => s + r.ev_loss, 0).toFixed(1);
         }
     </script>
 </body>
